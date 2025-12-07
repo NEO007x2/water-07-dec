@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control Panel - Robot Control</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 8V4H8"/>
+        <rect width="16" height="12" x="4" y="8" rx="2"/>
+        <path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>
+      </svg>
+      <span>Robot Control</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="control.html" class="active">Control Panel</a>
+      <a href="auth.html">Login</a>
+    </div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="control.html" class="active">Control Panel</a>
+    <a href="auth.html">Login</a>
+  </div>
+
+  <!-- Main Content -->
+  <main class="control-main">
+    <header class="control-header">
+      <h1>🤖 Robot Control Panel</h1>
+    </header>
+
+    <!-- Camera View - Full Width & Large -->
+    <section class="card camera-card animate-fade-in">
+      <div class="card-header">
+        <h2>📹 Live Camera View</h2>
+        <p class="card-description">ESP32 camera stream</p>
+      </div>
+      <div class="camera-view">
+        <div class="camera-placeholder">
+          <svg class="camera-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+            <circle cx="12" cy="13" r="3"/>
+          </svg>
+          <p>Camera stream will appear here when ESP32 is connected</p>
+          <p class="small">Configure ESP32 to stream to: wss://your-stream-url</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls Grid -->
+    <div class="controls-grid">
+      <!-- Drive Controls -->
+      <section class="card animate-slide-up">
+        <div class="card-header">
+          <h2>🎮 Drive Controls</h2>
+          <p class="card-description">Use WASD keys or click buttons</p>
+        </div>
+        <div class="drive-controls">
+          <div class="drive-row">
+            <button class="drive-btn" id="btnForward" data-direction="forward">↑</button>
+          </div>
+          <div class="drive-row">
+            <button class="drive-btn" id="btnLeft" data-direction="left">←</button>
+            <button class="drive-btn" id="btnBackward" data-direction="backward">↓</button>
+            <button class="drive-btn" id="btnRight" data-direction="right">→</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Robot Functions -->
+      <section class="card animate-slide-up">
+        <div class="card-header">
+          <h2>⚙️ Robot Functions</h2>
+          <p class="card-description">Control water and arms</p>
+        </div>
+        <div class="functions-controls">
+          <!-- Water Pump Toggle -->
+          <div class="toggle-row">
+            <div class="toggle-label">
+              <span class="toggle-icon" id="pumpIcon">💧</span>
+              <span>Water Pump</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="pumpToggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Arms Toggle -->
+          <div class="toggle-row">
+            <div class="toggle-label">
+              <span class="toggle-icon" id="armsIcon">🤖</span>
+              <span id="armsLabel">Arms (90°)</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="armsToggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Capture Photo Button -->
+          <button class="btn btn-primary full-width" id="captureBtn">
+            📷 Capture Photo
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Photo Gallery -->
+    <section class="card animate-fade-in">
+      <div class="card-header">
+        <h2>🖼️ Photo Gallery</h2>
+        <p class="card-description">Recent photos from ESP32 camera</p>
+      </div>
+      <div class="gallery" id="photoGallery">
+        <p class="gallery-empty">No photos yet. Capture your first photo!</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <span class="toast-title" id="toastTitle"></span>
+    <span class="toast-message" id="toastMessage"></span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
